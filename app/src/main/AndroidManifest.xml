@@ -22,6 +22,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".activity.shop.ShopActivity"/>
+        <activity android:name=".activity.playground.PlaygroundActivity"/>
     </application>
 
 </manifest>

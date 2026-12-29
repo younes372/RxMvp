@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Yones</string>
+    <string name="playground_open">Rx Playground</string>
+    <string name="playground_title">Rx Playground</string>
+    <string name="playground_input_hint">Numbers, e.g. 1, 2, 2, 3, 4, 5</string>
+    <string name="playground_run">Run pipeline</string>
+    <string name="playground_hint">Type numbers; the pipeline re-runs 400 ms after you stop typing.</string>
+    <string name="playground_empty_input">No numbers yet - type something like 1, 2, 3</string>
 </resources>

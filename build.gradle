@@ -2,7 +2,10 @@
 
 buildscript {
     repositories {
-        jcenter()
+        google()
+        mavenCentral()
+        // JCenter is retired; this mirror still serves legacy artifacts such as butterknifelite.
+        maven { url "https://maven.aliyun.com/repository/jcenter" }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:3.0.1'
@@ -14,11 +17,11 @@ buildscript {
 
 allprojects {
     repositories {
-        jcenter()
-        maven { url "https://maven.google.com" }
-        maven { url "https://dl.bintray.com/saeedshahiniit/material-views" }
-        maven { url "https://jitpack.io" }
+        google()
         mavenCentral()
+        // JCenter is retired; this mirror still serves legacy artifacts such as butterknifelite.
+        maven { url "https://maven.aliyun.com/repository/jcenter" }
+        maven { url "https://jitpack.io" }
     }
 }
 

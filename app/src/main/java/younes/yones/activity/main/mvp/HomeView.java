@@ -15,8 +15,10 @@ import com.mindorks.butterknifelite.annotations.BindView;
 import io.reactivex.Observable;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
+import io.reactivex.functions.Consumer;
 import io.reactivex.observers.DisposableObserver;
 import younes.yones.R;
+import younes.yones.activity.playground.PlaygroundActivity;
 import younes.yones.activity.shop.ShopActivity;
 
 /**
@@ -37,6 +39,9 @@ public class HomeView extends FrameLayout  {
 	@BindView( R.id.click )
 	Button click;
 
+	@BindView( R.id.button_playground )
+	Button playgroundButton;
+
 
 	public HomeView( @NonNull Context context ) {
 		super( context );
@@ -44,8 +49,13 @@ public class HomeView extends FrameLayout  {
 
 		ButterKnifeLite.bind( this, view );
 
-
-		disposableObserver().dispose();
+		RxView.clicks( playgroundButton )
+				.subscribe( new Consumer< Object >( ) {
+					@Override
+					public void accept( Object ignored ) {
+						PlaygroundActivity.start( getContext( ) );
+					}
+				} );
 	}
 
 
@@ -83,7 +93,7 @@ public class HomeView extends FrameLayout  {
 		return new DisposableObserver< Integer >( ) {
 			@Override
 			public void onNext( Integer integer ) {
-
+				Toast.makeText( getContext( ), integer + "", Toast.LENGTH_SHORT ).show( );
 			}
 
 			@Override
